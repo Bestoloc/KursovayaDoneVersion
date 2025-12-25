@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.scene.effect.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.examsystem.controllers.MainController"
+            style="-fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);">
+
+    <top>
+        <VBox spacing="0">
+            <!-- Шапка с градиентом -->
+            <StackPane style="-fx-background-color: linear-gradient(to right, #1e40af, #3b82f6);
+                             -fx-effect: dropshadow(gaussian, #00000033, 15, 0, 0, 3);">
+                <HBox style="-fx-padding: 20 30;" alignment="CENTER_LEFT" spacing="20">
+                    <!-- Логотип и название -->
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <StackPane>
+                            <Circle radius="22" fill="white" opacity="0.2"/>
+                            <Text text="📚" style="-fx-font-size: 20;"/>
+                        </StackPane>
+                        <VBox spacing="2">
+                            <Text fill="white" style="-fx-font-size: 20; -fx-font-weight: bold;">
+                                ExamPro System
+                            </Text>
+                            <Text fill="#cbd5e0" style="-fx-font-size: 12;">
+                                Главное меню
+                            </Text>
+                        </VBox>
+                    </HBox>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <!-- Информация пользователя -->
+                    <HBox alignment="CENTER_RIGHT" spacing="15">
+                        <VBox spacing="2" alignment="CENTER_RIGHT">
+
+                                <Label fx:id="welcomeLabel" text="Добро пожаловать!"
+                                       textFill="white" style="-fx-font-weight: bold;"/>
+
+                            <Text fill="#cbd5e0" style="-fx-font-size: 11;">
+                                Конструктор экзаменационных билетов
+                            </Text>
+                        </VBox>
+                        <Button text="Выйти" fx:id="btnExit"
+                                style="-fx-background-color: #ef4444; -fx-text-fill: white;
+                                      -fx-font-weight: bold; -fx-background-radius: 8;
+                                      -fx-padding: 8 20; -fx-cursor: hand;"
+                                onAction="#handleLogout">
+                            <effect>
+                                <DropShadow radius="3" offsetX="1" offsetY="1" color="#00000033"/>
+                            </effect>
+                        </Button>
+                    </HBox>
+                </HBox>
+            </StackPane>
+
+            <!-- Навигация -->
+            <HBox style="-fx-background-color: #1e293b; -fx-padding: 15 30;
+                        -fx-border-color: #334155; -fx-border-width: 0 0 1 0;"
+                  spacing="20" alignment="CENTER_LEFT">
+
+                <Button style="-fx-background-color: #10b981; -fx-text-fill: white;
+                              -fx-font-weight: bold; -fx-background-radius: 8;
+                              -fx-padding: 12 25; -fx-cursor: hand;"
+                        onAction="#handleCreateTicket">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER">
+                            <Text fill="white" style="-fx-font-size: 18;">📝</Text>
+                            <Text fill="white" style="-fx-font-weight: bold;">
+                                Создать билет
+                            </Text>
+                        </HBox>
+                    </graphic>
+                    <effect>
+                        <DropShadow radius="4" offsetX="2" offsetY="2" color="#10b9814d"/>
+                    </effect>
+                </Button>
+
+                <Button style="-fx-background-color: #3b82f6; -fx-text-fill: white;
+                              -fx-font-weight: bold; -fx-background-radius: 8;
+                              -fx-padding: 12 25; -fx-cursor: hand;"
+                        onAction="#handleAddQuestion">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER">
+                            <Text fill="white" style="-fx-font-size: 18;">➕</Text>
+                            <Text fill="white" style="-fx-font-weight: bold;">
+                                Добавить вопрос
+                            </Text>
+                        </HBox>
+                    </graphic>
+                    <effect>
+                        <DropShadow radius="4" offsetX="2" offsetY="2" color="#3b82f64d"/>
+                    </effect>
+                </Button>
+
+                <Button style="-fx-background-color: #f59e0b; -fx-text-fill: white;
+                              -fx-font-weight: bold; -fx-background-radius: 8;
+                              -fx-padding: 12 25; -fx-cursor: hand;"
+                        onAction="#handleAnalysis">
+                    <graphic>
+                        <HBox spacing="8" alignment="CENTER">
+                            <Text fill="white" style="-fx-font-size: 18;">📊</Text>
+                            <Text fill="white" style="-fx-font-weight: bold;">
+                                Анализ
+                            </Text>
+                        </HBox>
+                    </graphic>
+                    <effect>
+                        <DropShadow radius="4" offsetX="2" offsetY="2" color="#f59e0b4d"/>
+                    </effect>
+                </Button>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true"
+                    style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-color: transparent;">
+            <VBox alignment="CENTER" spacing="40" style="-fx-padding: 40;">
+                <!-- Статистика -->
+                <VBox spacing="20" alignment="CENTER">
+                    <Text style="-fx-font-size: 28; -fx-font-weight: bold; -fx-fill: #f1f5f9;">
+                        Общая статистика
+                    </Text>
+                    <Text style="-fx-font-size: 14; -fx-fill: #94a3b8; -fx-text-alignment: center;">
+                        Текущее состояние базы данных и системы
+                    </Text>
+
+                    <!-- Карточки статистики -->
+                    <HBox spacing="30" alignment="CENTER">
+                        <!-- Карточка вопросов -->
+                        <StackPane>
+                            <Rectangle width="220" height="140" arcWidth="15" arcHeight="15"
+                                       fill="#1e293b">
+                                <effect>
+                                    <DropShadow radius="15" color="#00000026" offsetX="0" offsetY="5"/>
+                                </effect>
+                            </Rectangle>
+                            <VBox alignment="CENTER" spacing="15" style="-fx-padding: 25;">
+                                <HBox spacing="12" alignment="CENTER">
+                                    <StackPane>
+                                        <Circle radius="20" fill="#3b82f6" opacity="0.2"/>
+                                        <Text text="❓" style="-fx-font-size: 18;"/>
+                                    </StackPane>
+                                    <VBox spacing="3">
+                                            <Label fx:id="questionCountLabel" text="0" textFill="#3b82f6" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-fill: #3b82f6;"/>
+                                        <Text style="-fx-font-size: 13; -fx-fill: #94a3b8;">
+                                            вопросов
+                                        </Text>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </StackPane>
+
+                        <!-- Карточка билетов -->
+                        <StackPane>
+                            <Rectangle width="220" height="140" arcWidth="15" arcHeight="15"
+                                       fill="#1e293b">
+                                <effect>
+                                    <DropShadow radius="15" color="#00000026" offsetX="0" offsetY="5"/>
+                                </effect>
+                            </Rectangle>
+                            <VBox alignment="CENTER" spacing="15" style="-fx-padding: 25;">
+                                <HBox spacing="12" alignment="CENTER">
+                                    <StackPane>
+                                        <Circle radius="20" fill="#10b981" opacity="0.2"/>
+                                        <Text text="🎫" style="-fx-font-size: 18;"/>
+                                    </StackPane>
+                                    <VBox spacing="3">
+                                            <Label fx:id="ticketCountLabel" text="0" textFill="#10b981" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-fill: #10b981;"/>
+                                        <Text style="-fx-font-size: 13; -fx-fill: #94a3b8;">
+                                            билетов
+                                        </Text>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </StackPane>
+
+                        <!-- Карточка студентов -->
+                        <StackPane>
+                            <Rectangle width="220" height="140" arcWidth="15" arcHeight="15"
+                                       fill="#1e293b">
+                                <effect>
+                                    <DropShadow radius="15" color="#00000026" offsetX="0" offsetY="5"/>
+                                </effect>
+                            </Rectangle>
+                            <VBox alignment="CENTER" spacing="15" style="-fx-padding: 25;">
+                                <HBox spacing="12" alignment="CENTER">
+                                    <StackPane>
+                                        <Circle radius="20" fill="#f59e0b" opacity="0.2"/>
+                                        <Text text="👨‍🎓" style="-fx-font-size: 18;"/>
+                                    </StackPane>
+                                    <VBox spacing="3">
+
+                                            <Label fx:id="studentCountLabel" text="0" textFill="#f59e0b" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-fill: #f59e0b;"/>
+
+                                        <Text style="-fx-font-size: 13; -fx-fill: #94a3b8;">
+                                            студентов
+                                        </Text>
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+                        </StackPane>
+                    </HBox>
+                </VBox>
+
+                <!-- Приветствие -->
+                <VBox alignment="CENTER" spacing="20">
+                    <StackPane>
+                        <Circle radius="60" fill="#3b82f6" opacity="0.1"/>
+                        <Text text="📚" style="-fx-font-size: 48;"/>
+                    </StackPane>
+
+                    <VBox alignment="CENTER" spacing="10">
+                        <Text style="-fx-font-size: 24; -fx-font-weight: bold; -fx-fill: #f1f5f9;">
+                            Добро пожаловать в ExamPro!
+                        </Text>
+                        <Text style="-fx-font-size: 14; -fx-fill: #94a3b8; -fx-text-alignment: center;"
+                              textAlignment="CENTER">
+                            Профессиональная система для создания и управления
+                            экзаменационными билетами. Используйте меню выше
+                            для начала работы с системой.
+                        </Text>
+                    </VBox>
+                </VBox>
+
+                <!-- Быстрые действия -->
+                <VBox spacing="20" alignment="CENTER">
+                    <Text style="-fx-font-size: 18; -fx-font-weight: bold; -fx-fill: #f1f5f9;">
+                        Быстрые действия
+                    </Text>
+                    <HBox spacing="20" alignment="CENTER">
+                        <Button style="-fx-background-color: #334155; -fx-text-fill: #e2e8f0;
+                                      -fx-font-weight: bold; -fx-background-radius: 10;
+                                      -fx-padding: 15 25; -fx-border-color: #475569;
+                                      -fx-border-width: 1; -fx-border-radius: 10; -fx-cursor: hand;"
+                                onAction="#handleCreateTicket">
+                            <graphic>
+                                <VBox spacing="5" alignment="CENTER">
+                                    <Text style="-fx-font-size: 20; -fx-fill: #3b82f6;">📝</Text>
+                                    <Text style="-fx-font-size: 12; -fx-fill: #e2e8f0;">
+                                        Новый билет
+                                    </Text>
+                                </VBox>
+                            </graphic>
+                        </Button>
+
+                        <Button style="-fx-background-color: #334155; -fx-text-fill: #e2e8f0;
+                                      -fx-font-weight: bold; -fx-background-radius: 10;
+                                      -fx-padding: 15 25; -fx-border-color: #475569;
+                                      -fx-border-width: 1; -fx-border-radius: 10; -fx-cursor: hand;"
+                                onAction="#handleAddQuestion">
+                            <graphic>
+                                <VBox spacing="5" alignment="CENTER">
+                                    <Text style="-fx-font-size: 20; -fx-fill: #10b981;">➕</Text>
+                                    <Text style="-fx-font-size: 12; -fx-fill: #e2e8f0;">
+                                        Новый вопрос
+                                    </Text>
+                                </VBox>
+                            </graphic>
+                        </Button>
+
+                        <Button style="-fx-background-color: #334155; -fx-text-fill: #e2e8f0;
+                                      -fx-font-weight: bold; -fx-background-radius: 10;
+                                      -fx-padding: 15 25; -fx-border-color: #475569;
+                                      -fx-border-width: 1; -fx-border-radius: 10; -fx-cursor: hand;"
+                                onAction="#handleAnalysis">
+                            <graphic>
+                                <VBox spacing="5" alignment="CENTER">
+                                    <Text style="-fx-font-size: 20; -fx-fill: #f59e0b;">📊</Text>
+                                    <Text style="-fx-font-size: 12; -fx-fill: #e2e8f0;">
+                                        Статистика
+                                    </Text>
+                                </VBox>
+                            </graphic>
+                        </Button>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <StackPane style="-fx-background-color: #0f172a; -fx-padding: 15;">
+            <HBox alignment="CENTER" spacing="10">
+                <Text style="-fx-font-size: 12; -fx-fill: #64748b;">
+                    © 2025 ExamPro System • Академическая версия 1.0
+                </Text>
+                <Text style="-fx-font-size: 12; -fx-fill: #475569;">•</Text>
+                <Text style="-fx-font-size: 12; -fx-fill: #64748b;">
+                    Конструктор экзаменационных билетов
+                </Text>
+            </HBox>
+        </StackPane>
+    </bottom>
+
+</BorderPane>

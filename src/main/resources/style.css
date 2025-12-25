@@ -1,0 +1,195 @@
+/* styles.css */
+
+/* Сброс стандартных стилей JavaFX */
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+/* ОСНОВНЫЕ СТИЛИ ДЛЯ ТАБЛИЦ */
+.table-view {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 0;
+}
+
+/* Заголовки столбцов */
+.table-view .column-header {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 8 5;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #334155;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+/* Строки таблицы */
+.table-view .table-row-cell {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+    -fx-text-fill: #e2e8f0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #0f172a;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #2d3748;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+}
+
+/* Ячейки таблицы */
+.table-view .table-cell {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 13px;
+    -fx-padding: 8 5;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 0 1;
+}
+
+/* Первая ячейка без левой границы */
+.table-view .table-cell:first-of-type {
+    -fx-border-width: 0;
+}
+
+/* Выбранные ячейки */
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* Стили для других элементов */
+
+/* TextField, PasswordField, TextArea */
+.text-field, .password-field, .text-area {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 8;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: #f1f5f9;
+    -fx-prompt-text-fill: #64748b;
+    -fx-padding: 10 12;
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 8;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-text-fill: #f1f5f9;
+}
+
+.combo-box .list-view {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e2e8f0;
+    -fx-padding: 8 10;
+}
+
+.combo-box .list-cell:hover {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+}
+
+/* Кнопки */
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 10 20;
+}
+
+/* Убрать фокус-обводку */
+* {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Дополнительный класс для таблиц */
+.dark-table {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+
+.dark-table .column-header {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f1f5f9;
+}
+
+.dark-table .table-row-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #e2e8f0;
+}
+
+.dark-table .table-row-cell:odd {
+    -fx-background-color: #0f172a;
+}
+/* Стили для диалоговых окон */
+.dialog-pane {
+    -fx-background-color: #1e293b;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #3b82f6;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .content.label {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-size: 13px;
+}
+
+.dialog-pane .button {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 20;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: #2563eb;
+}
+
+/* Стили для полей ввода в диалогах */
+.text-field, .text-area {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #475569;
+    -fx-border-radius: 6;
+    -fx-text-fill: #f1f5f9;
+    -fx-prompt-text-fill: #64748b;
+}
+
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #3b82f6;
+}
